@@ -32,7 +32,7 @@ def writeSettingsFile():
 reExpireTester = re.compile(r'^(?P<number>\d+?)(?P<UOM>[hdw])$')
 
 def getCorrectedChanName(strProvidedChanName : str = None):
-	return strProvidedChanName if strProvidedChanName.startswith('#') else f"#{strProvidedChanName}" if strProvidedChanName else hexchat.get_info('channel')
+	return strProvidedChanName if strProvidedChanName and strProvidedChanName.startswith('#') else f"#{strProvidedChanName}" if strProvidedChanName else hexchat.get_info('channel')
 
 def onKickBanCmd(word, word_eol, userdata):
 	print(word)
@@ -125,15 +125,19 @@ def onUpdateAKickChanList(word, word_eol, userdata):
 		hexchat.prnt(strUpdateAKickChanListHelp)
 		return
 	
+	strCorrectedChanName = getCorrectedChanName(word[2] if len(word) > 2 else None)
+
 	strCurWordForMatching = word[1].casefold()
 	if strCurWordForMatching == 'add':
-		setstrAKickChans.add(getCorrectedChanName(word[2] if len(word) > 2 else None))
+		setstrAKickChans.add(strCorrectedChanName)
+		hexchat.prnt(f"Added \"{strCorrectedChanName}\" to the AKICK list")
 		writeSettingsFile()
 	elif strCurWordForMatching in ['del', 'delete']:
-		setstrAKickChans.remove(getCorrectedChanName(word[2] if len(word) > 2 else None))
+		setstrAKickChans.remove(strCorrectedChanName)
+		hexchat.prnt(f"Removed \"{strCorrectedChanName}\" from the AKICK list")
 		writeSettingsFile()
 	elif strCurWordForMatching == 'list':
-		hexchat.prnt(setstrAKickChans)
+		hexchat.prnt(','.join(str(strCurEntry) for strCurEntry in setstrAKickChans))
 	else:
 		hexchat.prnt(strUpdateAKickChanListHelp)
 
