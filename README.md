@@ -32,6 +32,11 @@ Consists of 3 subcommands.  `Add` adds the specified channel.  `Del` or `Delete`
 | `/UpdateAKickChanList del` | Removes the current channel. |
 | `/UpdateAKickChanList del name` or `/UpdateAKickChanList del #name` | Removes `#name` from the list. |
 
+### /ListBans
+Usage: `/ListBans`
+
+This lists all bans.  If this is an AKICK channel, `/ChanServ AKICK list` is used.  Otherwise, this is a synonym for `/ban`.
+
 ### /DelBan
 Usage: `/DelBan <username-or-mask>`
 
